@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Retro Asteroids</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="scanlines"></div>
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="ui-layer">
+        <div class="hud">
+            <div id="score-display">SCORE: 0</div>
+            <div id="level-display">LEVEL: 1</div>
+            <div id="lives-display">LIVES: 3</div>
+        </div>
+
+        <!-- Touch Controls -->
+        <div id="mobile-controls">
+            <div class="control-group">
+                <div class="touch-btn" id="btn-left">◀</div>
+                <div class="touch-btn" id="btn-right">▶</div>
+            </div>
+            <div class="control-group">
+                <div class="touch-btn" id="btn-thrust">▲</div>
+                <div class="touch-btn large" id="btn-fire">FIRE</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen">
+        <h1>ASTEROIDS</h1>
+        <p>Destroy the enemies.<br>Don't get hit.</p>
+        <p style="font-size: 1rem; color: #aaa;">Controls: Arrows to Move, Space to Shoot</p>
+        <button class="btn-primary" id="start-btn">Start Game</button>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over-screen" class="hidden">
+        <h1 style="color: #ff4444;">GAME OVER</h1>
+        <p>FINAL SCORE: <span id="final-score">0</span></p>
+        <button class="btn-primary" id="restart-btn">TRY AGAIN</button>
+    </div>
+
+    <script src='script.js'>
+    </script>
+</body>
+</html>
