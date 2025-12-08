@@ -1,3 +1,5 @@
+import { Ship } from './ship';  
+    
     /**
          * AUDIO SYSTEM (Simple 8-bit Synth)
          */
@@ -187,121 +189,7 @@ setupTouchBtn('btn-fire', 'Space');
         /**
          * CLASSES
          */
-        class Ship {
-            constructor() {
-                this.x = width / 2;
-                this.y = height / 2;
-                this.a = 90 / 180 * Math.PI; // Angle (convert to radians). 90 is up.
-                this.r = SHIP_SIZE;
-                this.blinkNum = 0;
-                this.blinkTime = 0.1;
-                this.canShoot = true;
-                this.dead = false;
-                this.thrusting = false;
-                this.thrust = { x: 0, y: 0 };
-                this.invulnerable = 3; // Seconds of invulnerability
-                
-            }
-
-            update(dt) {
-                if (this.dead) return;
-
-                // Rotation
-                if (state.keys.ArrowLeft) this.a += TURN_SPEED / 180 * Math.PI * dt;
-                if (state.keys.ArrowRight) this.a -= TURN_SPEED / 180 * Math.PI * dt;
-
-                // Thrust
-                this.thrusting = state.keys.ArrowUp;
-                if (this.thrusting) {
-                    this.thrust.x += SHIP_THRUST * Math.cos(this.a) * dt;
-                    this.thrust.y -= SHIP_THRUST * Math.sin(this.a) * dt;
-                    AudioSys.thrust(); // Play sound
-                } else {
-                    // Apply friction
-                    this.thrust.x -= FRICTION * this.thrust.x * dt;
-                    this.thrust.y -= FRICTION * this.thrust.y * dt;
-                }
-
-                // Move
-                this.x += this.thrust.x;
-                this.y += this.thrust.y;
-
-                // Screen Wrap
-                if (this.x < 0 - this.r) this.x = width + this.r;
-                else if (this.x > width + this.r) this.x = 0 - this.r;
-                if (this.y < 0 - this.r) this.y = height + this.r;
-                else if (this.y > height + this.r) this.y = 0 - this.r;
-
-                // Invulnerability
-                if (this.invulnerable > 0) {
-                    this.invulnerable -= dt;
-                }
-            }
-
-            draw(ctx) {
-    if (this.dead) return;
     
-    // Blink if invulnerable
-    if (this.invulnerable > 0) {
-        this.blinkNum++;
-        if (this.blinkNum % 10 < 5) return;
-    }
-
-    // Neon glow effect
-    ctx.shadowBlur = 20;
-    ctx.shadowColor = "#00ffff";  // Cyan glow
-    ctx.strokeStyle = "#00ffff";   // Cyan color
-    ctx.lineWidth = SHIP_SIZE / 8;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    
-    ctx.beginPath();
-    
-    // Nose
-    ctx.moveTo(
-        this.x + 4/3 * this.r * Math.cos(this.a),
-        this.y - 4/3 * this.r * Math.sin(this.a)
-    );
-    // Rear Left
-    ctx.lineTo(
-        this.x - this.r * (2/3 * Math.cos(this.a) + Math.sin(this.a)),
-        this.y + this.r * (2/3 * Math.sin(this.a) - Math.cos(this.a))
-    );
-    // Rear Right
-    ctx.lineTo(
-        this.x - this.r * (2/3 * Math.cos(this.a) - Math.sin(this.a)),
-        this.y + this.r * (2/3 * Math.sin(this.a) + Math.cos(this.a))
-    );
-    ctx.closePath();
-    ctx.stroke();
-
-    // Thrust flame (neon style)
-    if (this.thrusting) {
-        ctx.shadowColor = "#ff00ff";  // Magenta glow for thrust
-        ctx.strokeStyle = "#ff00ff";
-        ctx.fillStyle = "#ff00ff";
-        
-        ctx.beginPath();
-        ctx.moveTo(
-            this.x - this.r * (2/3 * Math.cos(this.a) + 0.5 * Math.sin(this.a)),
-            this.y + this.r * (2/3 * Math.sin(this.a) - 0.5 * Math.cos(this.a))
-        );
-        ctx.lineTo(
-            this.x - this.r * 5/3 * Math.cos(this.a),
-            this.y + this.r * 5/3 * Math.sin(this.a)
-        );
-        ctx.lineTo(
-            this.x - this.r * (2/3 * Math.cos(this.a) - 0.5 * Math.sin(this.a)),
-            this.y + this.r * (2/3 * Math.sin(this.a) + 0.5 * Math.cos(this.a))
-        );
-        ctx.stroke();
-    }
-    
-    // Reset shadow for other objects
-    ctx.shadowBlur = 0;
-}
-
-        }
 
         class Bullet {
             constructor(x, y, a) {
@@ -1050,9 +938,9 @@ for (let i = state.bosses.length - 1; i >= 0; i--) {
 
         function nextLevel() {
             state.level++;
-            createAsteroids();
-            createElites();
-            createBosses();
+            //createAsteroids();
+           // createElites();
+           // createBosses();
             LASER_MAX += 1;
             // Slight pause or text could go here
         }
@@ -1137,9 +1025,9 @@ for (let i = state.bosses.length - 1; i >= 0; i--) {
             gameOverScreen.classList.add('hidden');
             
             resetShip();
-            createAsteroids();
-            createElites();
-            createBosses();
+           // createAsteroids();
+            //createElites();
+           // createBosses();
             
             lastTime = performance.now();
             if (animationId) cancelAnimationFrame(animationId);
